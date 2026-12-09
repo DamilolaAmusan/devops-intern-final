@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-URL="http://localhost:8080/healthz"
+URL="${1:-http://localhost:8080}"
 
 HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 "$URL" || true)
 
