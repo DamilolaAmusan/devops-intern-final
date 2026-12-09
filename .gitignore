@@ -1,0 +1,26 @@
+# IDE metadata
+.idea/
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Allow example environment files
+!.env.example
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
