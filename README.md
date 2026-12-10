@@ -2,11 +2,6 @@
 
 An end-to-end deployment pipeline for a containerised NGINX application using Docker, GitHub Actions, HashiCorp Nomad, and Grafana Loki.
 
-## Project Status
-
-Tasks 1–5 implemented. Tasks 1–4 verified through GitHub Actions and Task 5 verified through a local Nomad deployment. Tasks 6–7 remain.
-
----
 
 ## Task 1: Source Control and Git Workflow
 
@@ -316,7 +311,35 @@ Nomad validation reported a warning about the missing `shutdown_delay` setting. 
 
 ---
 
-## Remaining Tasks
+## Task 6: Log Aggregation with Grafana Loki
 
-- Task 6: Loki logging and Grafana monitoring.
-- Task 7: Final documentation and verification.
+### Implementation
+
+Implemented a log aggregation stack using Docker Compose:
+
+- **Loki:** Stores and indexes application logs.
+- **Promtail:** Collects log entries and forwards them to Loki.
+- **Grafana:** Provides a graphical interface for querying logs.
+
+Configuration files are stored in `monitoring/`:
+
+- `docker-compose.yaml`
+- `loki-config.yaml`
+- `promtail-config.yaml`
+- `export-nginx-logs.sh`
+
+A host-side exporter follows the Nomad-managed NGINX container's Docker log stream and writes entries to a shared log file. Promtail scrapes this file and forwards the entries to Loki. This approach accommodates the Docker Desktop and WSL environment.
+
+Promtail attaches the labels `job`, `container` and `service` to the log stream.
+
+### Verification
+
+- Started Loki, Promtail and Grafana successfully.
+- Configured Grafana to use Loki as its data source.
+- Confirmed successful log ingestion in Grafana Explore.
+- Generated an HTTP 404 request using a nonexistent application path and confirmed that the corresponding NGINX access log appeared in Grafana.
+
+Example LogQL query:
+
+```logql
+{job="nginx-app"}
