@@ -2,11 +2,6 @@
 
 An end-to-end deployment pipeline for a containerised NGINX application using Docker, GitHub Actions, HashiCorp Nomad, and Grafana Loki.
 
-## Project Status
-
-Tasks 1–5 implemented. Tasks 1–4 verified through GitHub Actions and Task 5 verified through a local Nomad deployment. Tasks 6–7 remain.
-
----
 
 ## Task 1: Source Control and Git Workflow
 
